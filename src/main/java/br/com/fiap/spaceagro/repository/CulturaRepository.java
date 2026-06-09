@@ -1,6 +1,7 @@
 package br.com.fiap.spaceagro.repository;
 
-public interface CulturaRepository {
+import br.com.fiap.spaceagro.entity.Cultura;
+import org.springframework.data.jpa.repository.JpaRepository;
 
+public interface CulturaRepository extends JpaRepository<Cultura, Long> {
 }
-

@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Positive;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -41,9 +43,11 @@ public class Fazenda {
     private Usuario usuario;
 
 
-//    @OneToMany(mappedBy = "fazenda")
-//    private List<Cultura> culturas;
-//
-//    @OneToMany(mappedBy = "fazenda")
-//    private List<Alerta> alertas;
+    @OneToMany(mappedBy = "fazenda", fetch = FetchType.LAZY)
+    @JsonIgnoreProperties("fazenda")
+    private List<Cultura> culturas = new ArrayList<>();
+
+    @OneToMany(mappedBy = "fazenda", fetch = FetchType.LAZY)
+    @JsonIgnoreProperties("fazenda")
+    private List<Alerta> alertas = new ArrayList<>();
 }

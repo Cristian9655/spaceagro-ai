@@ -1,6 +1,7 @@
 package br.com.fiap.spaceagro.repository;
 
-public interface AlertaRepository {
+import br.com.fiap.spaceagro.entity.Alerta;
+import org.springframework.data.jpa.repository.JpaRepository;
 
+public interface AlertaRepository extends JpaRepository<Alerta, Long> {
 }
-
