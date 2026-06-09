@@ -1,19 +1,199 @@
-# SpaceAgro AI - Deploy Docker na Azure VM
+# 🌱 SpaceAgro AI – Plataforma Inteligente para Gestão Agrícola
 
-Projeto desenvolvido em Java 21 com Spring Boot para gerenciamento agrícola, contendo CRUD completo de:
+Sistema desenvolvido para monitoramento de propriedades rurais, gerenciamento de culturas agrícolas e emissão de alertas operacionais, utilizando Java, Spring Boot, Docker e Microsoft Azure.
 
-* Usuários
-* Fazendas
-* Culturas
-* Alertas
-
-A aplicação é executada em containers Docker utilizando banco de dados H2 persistido em volume Docker.
+> **Objetivo Acadêmico:** Aplicar conceitos de DevOps, Cloud Computing, Docker e desenvolvimento de APIs RESTful através de uma solução de gestão agrícola executada em ambiente cloud.
 
 ---
 
-# Pré-requisitos
+# ✨ Destaques
 
-A VM deve possuir:
+* ✅ API RESTful desenvolvida com Spring Boot
+* ✅ Persistência de dados utilizando H2 Database
+* ✅ CRUD completo para todas as entidades
+* ✅ Relacionamentos JPA entre entidades
+* ✅ Validação de dados com Bean Validation
+* ✅ Documentação automática com Swagger/OpenAPI
+* ✅ Containerização com Docker
+* ✅ Deploy em Máquina Virtual Linux no Microsoft Azure
+* ✅ Persistência utilizando Volume Docker
+* ✅ Comunicação entre containers através de Docker Network
+
+---
+
+# 🎯 Objetivo do Projeto
+
+O SpaceAgro AI foi desenvolvido para auxiliar produtores rurais no gerenciamento de propriedades agrícolas, permitindo o controle de fazendas, culturas cultivadas e alertas relacionados à produção.
+
+A solução centraliza informações importantes do ambiente agrícola e cria uma base tecnológica preparada para futuras integrações com inteligência artificial aplicada ao agronegócio.
+
+---
+
+# 🌾 Funcionalidades
+
+## 👤 Gestão de Usuários
+
+* Cadastro de usuários
+* Consulta de usuários
+* Atualização de dados
+* Exclusão de registros
+
+## 🚜 Gestão de Fazendas
+
+* Cadastro de propriedades rurais
+* Associação com usuários
+* Consulta e gerenciamento completo
+
+## 🌱 Gestão de Culturas
+
+* Cadastro de culturas agrícolas
+* Associação com fazendas
+* Controle de área plantada
+* Controle de status da cultura
+
+## 🚨 Gestão de Alertas
+
+* Cadastro de alertas operacionais
+* Associação com fazendas
+* Controle de severidade
+* Controle de status
+
+---
+
+# 📊 Modelo de Relacionamento
+
+```text
+Usuário
+   │
+   └── Fazenda
+          │
+          ├── Cultura
+          │
+          └── Alerta
+```
+
+---
+
+# 🛠 Tecnologias Utilizadas
+
+| Camada          | Tecnologia      |
+| --------------- | --------------- |
+| Backend         | Java 21         |
+| Framework       | Spring Boot     |
+| Persistência    | Spring Data JPA |
+| Banco de Dados  | H2 Database     |
+| Build Tool      | Maven           |
+| Containerização | Docker          |
+| Cloud           | Microsoft Azure |
+| Documentação    | Swagger/OpenAPI |
+
+---
+
+# 🏗 Arquitetura da Aplicação
+
+A aplicação segue uma arquitetura em camadas:
+
+```text
+Controller
+    ↓
+Service
+    ↓
+Repository
+    ↓
+Banco de Dados H2
+```
+
+---
+
+# 🖼 Desenho Macro da Arquitetura da Solução
+
+![Arquitetura SpaceAgro AI](src/Diagrama_arquitetura_SpaceAgroAI.png)
+
+---
+
+# 📁 Estrutura do Projeto
+
+```bash
+spaceagro-ai/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── br/com/fiap/spaceagro/
+│   │   │       ├── controller/
+│   │   │       ├── service/
+│   │   │       ├── repository/
+│   │   │       └── entity/
+│   │   │
+│   │   └── resources/
+│   │       └── application.properties
+│   │
+│   ├── criacao.sh
+│   └── Diagrama_arquitetura_SpaceAgroAI.png
+│
+├── Dockerfile
+├── .dockerignore
+├── pom.xml
+└── README.md
+```
+
+---
+
+# ☁️ Infraestrutura Azure
+
+A infraestrutura é criada automaticamente através do script:
+
+```bash
+src/criacao.sh
+```
+
+O script realiza:
+
+* Criação do Resource Group
+* Criação da VNET
+* Criação da Subnet
+* Criação do NSG
+* Liberação das portas:
+
+    * 22 (SSH)
+    * 80 (HTTP)
+    * 8080 (API)
+    * 8082 (H2 Console)
+* Criação da VM Ubuntu
+* Instalação automática do Docker
+
+---
+
+# 🐳 Execução com Docker / ROTEIRO
+
+## Dockerfile Utilizado
+
+```dockerfile
+FROM maven:3.9-eclipse-temurin-21
+
+WORKDIR /app
+
+COPY . /app
+
+RUN mvn clean package -DskipTests
+
+RUN adduser --disabled-password --gecos "" \
+    --home /home/appuser \
+    --shell /bin/bash appuser \
+    && chown -R appuser:appuser /app /home/appuser
+
+USER appuser
+
+EXPOSE 8080
+
+CMD ["java", "-jar", "target/spaceagro-ai-0.0.1-SNAPSHOT.jar"]
+```
+
+---
+
+## Pré-requisitos
+
+Após entrar na VM criada no Azure utilizando o criacao.sh, certifique-se de ter as seguintes ferramentas instaladas:
 
 * Docker Engine
 * Docker Compose Plugin
@@ -323,21 +503,49 @@ spaceagro-network
 ```text
 h2-data
 ```
+---
+
+# EXCLUIR VM PELO AZURE CLI
+
+```text
+az group delete --name rg-cristian5550509 --yes
+```
+
+
+
+---
+# 📚 Conceitos Aplicados
+
+* Programação Orientada a Objetos
+* APIs RESTful
+* Spring Boot
+* Spring Data JPA
+* Hibernate
+* Relacionamentos entre entidades
+* Bean Validation
+* Docker
+* Volume Docker
+* Docker Network
+* Cloud Computing
+* Microsoft Azure
+* Persistência de Dados
 
 ---
 
-# Tecnologias
+# 🔗 Repositório
 
-* Java 21
-* Spring Boot 3.5
-* Spring Data JPA
-* Hibernate
-* H2 Database
-* Docker
-* Azure Virtual Machine
-* Swagger/OpenAPI
-* Maven
-* Lombok
+```text
+https://github.com/Cristian9655/spaceagro-ai
+```
 
-```
-```
+---
+
+# 👨‍💻 Integrante
+
+**Cristian Alvaro Condori Paucara**
+
+**RM 550509**
+
+---
+
+Projeto desenvolvido para a disciplina **DevOps Tools & Cloud Computing – FIAP**.
